@@ -6,7 +6,7 @@ import { ReadingMoon } from "@/components/ReadingMoon";
 import { site } from "@/data/site";
 import { renderPost } from "@/lib/markdown";
 import { ageAt, formatDate, phaseName } from "@/lib/moon";
-import { getPost, getPosts } from "@/lib/posts";
+import { asSentence, getPost, getPosts } from "@/lib/posts";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -77,7 +77,7 @@ export default async function PostPage({ params }: Props) {
               {phaseName(ageAt(Date.parse(post.date))).toLowerCase()}. {post.minutes} min read.
             </p>
             <p>
-              {post.subtitle}.{post.devtoUrl && <> <a href={post.devtoUrl}>Also on dev.to</a></>}
+              {asSentence(post.subtitle)}{post.devtoUrl && <> <a href={post.devtoUrl}>Also on dev.to</a></>}
             </p>
           </header>
           <ReadingMoon key={slug} minutes={post.minutes} headings={headings} />

@@ -60,3 +60,6 @@ export const getPost = async (slug: string) => (await getPosts()).find((post) =>
 export const toMeta = ({ slug, title, subtitle, description, date, updated, tags, minutes, devtoUrl }: Post): PostMeta => ({
   slug, title, subtitle, description, date, updated, tags, minutes, devtoUrl,
 });
+
+/** Adds a full stop, unless the text already ends in punctuation. */
+export const asSentence = (text: string) => (/[.?!]$/.test(text) ? text : `${text}.`);
