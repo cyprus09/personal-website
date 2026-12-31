@@ -31,8 +31,9 @@ export const tracks: Track[] = [
     title: "Pyramids",
     by: "Frank Ocean, Channel Orange",
     art: "/images/frank_ocean.jpg",
-    link: "https://open.spotify.com/search/Pyramids%20Frank%20Ocean",
-    service: "Spotify",
+    preview: `${APPLE}221/v4/74/00/fe/7400feb7-19bb-783b-5618-c40253d6460a/mzaf_55341355079328601.plus.aac.p.m4a`,
+    link: "https://music.apple.com/us/album/pyramids/1440765580?i=1440766589",
+    service: "Apple Music",
   },
 ];
 
