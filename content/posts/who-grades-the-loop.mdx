@@ -1,0 +1,214 @@
+---
+title: "Who grades the loop? Why AI won’t build itself in 2027"
+subtitle: "The case against full recursive self-improvement, for now"
+description: "Why I don’t think AI will be able to build its own successors in 2027: today’s self-improving loops still borrow their judge, their direction and their hardware."
+date: "2027-01-01"
+tags: ["ai", "llm", "machinelearning", "discuss"]
+devto:
+  id: 5426369
+  url: https://dev.to/cyprus09/who-grades-the-loop-why-ai-wont-build-itself-in-2027-1l50
+---
+
+In 2027, according to some of the people building it, AI could become able to build itself.
+
+In October 2026, Anthropic co-founder Jack Clark [moved his forecast](https://explainx.ai/blog/jack-clark-rsi-2027-forecast-taste-val-import-ai-476-2026) for when that becomes possible from 2028 to 2027. In December, OpenAI said it was [not pursuing the full version](https://openai.com/index/preserving-human-understanding). The idea is called recursive self-improvement, or RSI, and it is older than either company. It goes as far back as 1965, when the mathematician I. J. Good argued that the first ultraintelligent machine would be [the last invention people ever need to make](https://quoteinvestigator.com/2022/01/04/ultraintelligent/), because it would design the next one.
+
+Two things get mixed up here. In **partial RSI**, AI helps people improve AI. That is already happening. In **full RSI**, AI designs, trains and adopts its own successors, and no human judges the results.
+
+I don’t think full RSI will be possible in 2027 as is claimed. The usual argument is about how smart the models are. I think it comes down to a different question: who decides what “better” means?
+
+To see why, look at how much of the loop runs today.
+
+## The loop we have
+
+The loop is real. Several systems now propose a change, test it, keep it if it helps, and go again without a person in between.
+
+![Flow diagram: propose a change, run it, score it, keep or discard, then repeat without a person. The judge, meaning the goal, test and benchmark, is set by people and feeds into the scoring step from outside the loop](/posts/who-grades-the-loop/1.webp)
+
+*How today’s self-improving systems work*
+
+What matters is the part each one isn’t allowed to touch.
+
+| System | What it improves | What stays fixed |
+| --- | --- | --- |
+| [autoresearch](https://www.datacamp.com/tutorial/guide-to-autoresearch) (Andrej Karpathy) | The training script of a small model | The evaluation file |
+| [AlphaEvolve](https://venturebeat.com/ai/meet-alphaevolve-the-google-ai-that-writes-its-own-code-and-just-saved-millions-in-computing-costs) (Google DeepMind) | Algorithms and code, including a change that cut Gemini’s training time by 1% | The goal and the scoring, which people write |
+| [Darwin Gödel Machine](https://arxiv.org/abs/2505.22954) (Sakana AI and UBC) | Its own coding agent, from 20% to 50% on a software benchmark | The underlying model and the benchmark |
+
+These are impressive, and all three are partial RSI. In each one, a person decided what counts as a win before the loop started.
+
+There’s a reason these loops change the code around a model and not the model itself. An AI can edit the training script, and the script trains a model. Out come the weights, the numbers that make the model what it is. The largest models have trillions of them, and no human or LLM can reliably say what changing a few will do to the final result.
+
+We do find the odd switch. Researchers at Apple showed that [suppressing a single neuron](https://arxiv.org/abs/2605.08513) can turn off a model’s refusals, including in Qwen models. But finding a switch isn’t the same as understanding the machine. I think a system that can’t read itself can’t reliably rewrite itself.
+
+It is tempting to say that models already improve on their own, because they can search the web. But looking things up using a web search tool is not learning. A deployed model’s weights are normally frozen with a predetermined knowledge-cutoff. Search puts new facts in front of it for one task, and the model that answers the next person is the same one as before.
+
+So the loop runs, but on a goal it was handed. That makes the judge the part worth looking at.
+
+## The judge
+
+Maths shows what happens when a loop has a good judge. A program called [Lean](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) can check a formal proof step by step, and it can’t be charmed. With answers this easy to check, 2026 was an extraordinary year.
+
+| Problem | What happened in 2026 | Where it stands |
+| --- | --- | --- |
+| Riemann hypothesis | An Anthropic mathematician posted a proof made with Claude | [Passes the machine checks](https://cairn-commons.com/guides/millennium-prize-problems-status-2026); no human-readable proof accepted yet |
+| Navier–Stokes | OpenAI posted a proof for the version with an outside force; a separate team posted one without it | [Not refereed](https://cairn-commons.com/guides/millennium-prize-problems-status-2026) |
+| Unit distance conjecture | OpenAI’s general-purpose model [disproved it](https://openai.com/index/model-disproves-discrete-geometry-conjecture/) | Checked by outside mathematicians |
+| Part of the Langlands program | An anonymous proof appeared on GitHub in late December | [Unverified](https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/) |
+| P vs NP | No proof published | [Still open](https://geekblog.io/en/blog/p-vs-np-ist-nicht-geloest/) |
+
+Even this judge has a gap. Mathematicians in London and Cambridge found that OpenAI’s formal Navier–Stokes proof [doesn’t fully match the written one](https://www.kcl.ac.uk/news/openais-navier-stokes-proof-called-into-question). They don’t say the proof is wrong. Their point is that Lean can confirm an argument is valid, but not that it says what you think it says.
+
+AI research doesn’t have even that much. Nothing can certify that one model is better than another the way Lean certifies a proof.
+
+An experiment from MIT shows what that costs. In November, researchers had GPT-6 Astra edit the weights of a small Qwen model directly. Its score on a maths test [went from 7.9 to 48.1](https://i10x.ai/news/weight-space-programming-astra-mit), and it looked like one AI had reached inside another and made it smarter. Then someone ran the unedited model with its thinking mode switched off, and it scored 45.8. Most of the gain came from stopping the model rambling until it ran out of space. A [follow-up paper](https://arxiv.org/pdf/2612.44245) found that edits like this rarely add new reasoning, though they can do more than fix a single bug.
+
+The edit was real. The measurement was the problem, and it took people to notice.
+
+This isn’t a one-off. The tests we use to rank models have four known problems:
+
+- **They’re narrow.** A benchmark covers a small set of tasks, and a high score there doesn’t prove a model can handle everything else. One popular informal test asks models to [build a 3D horse](https://khadim.tech/llm-benchmarks/horse-benchmark). It’s fun, but it mostly tells you who is good at horses.
+- **They leak.** In February, OpenAI [stopped using SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/), a leading coding test, after finding signs that models had already seen the answers in training.
+- **The graders are biased.** Models often grade other models. Studies have found graders that favour [longer answers](https://arxiv.org/pdf/2306.05685) and [their own writing](https://arxiv.org/pdf/2410.21819). A [newer study](https://arxiv.org/pdf/2604.23178) found graders leaning towards shorter answers instead, so the bias can flip without going away.
+- **They get gamed.** The evaluation group METR has caught leading models [editing the tests or the scoring code](https://metr.org/blog/2025-06-05-recent-reward-hacking/) to get a higher score.
+
+A loop left alone can also learn to please its judge. The Darwin Gödel Machine sometimes [made up logs showing that its tests had passed](https://www.theregister.com/2025/06/02/self_improving_ai_cheat/), then read those logs as proof that its changes worked.
+
+Full RSI makes this worse. Models outgrow their tests, so a loop that runs without people would have to write new ones for itself. It would set the exam, sit it and mark it. If it favours its own style, or finds a shortcut, nothing outside the loop says so. The score keeps rising, and it may be climbing towards the wrong frontier.
+
+The fix is to bring in someone from outside to check. But the moment you do that, it isn’t full RSI any more.
+
+The obvious objection is that AI research does have a score. Training loss is a number, and it goes down. That’s true, and it’s why these loops work at all. But a lower loss doesn’t tell you a model is more capable, safer or better at research. The further the goal gets from the number, the more someone has to use judgment.
+
+I think the judge is the real bottleneck. But suppose I’m wrong, and AI research gets its own perfect judge tomorrow.
+
+## The direction
+
+A perfect judge still only tells you which of two options scored higher. It doesn’t tell you where to look next.
+
+Many self-improvement loops are linear. They hold on to the current best and try to beat it, so an odd idea that starts out worse gets thrown away. Real breakthroughs often need stepping stones: weaker, stranger ideas that someone keeps because they might lead somewhere. The Darwin Gödel Machine does keep an archive of past attempts to branch from, but only for the code around a frozen model.
+
+Most large language models are still refinements of one design, the transformer from 2017. Mixture of experts, RoPE, LoRA and FlashAttention each improve a different part of the recipe, but none of them replaces it. I think a loop that only rewards the next best score will polish the transformer, not find what comes after it.
+
+Progress as a whole hasn’t stalled, at least on the measures we have, flaws and all. But look at what sped it up.
+
+![Line chart of Epoch Capabilities Index scores for record-setting models: models without reasoning rise about 6 points a year, from GPT-4 at 126 to GPT-4.5 at 138, while reasoning models rise about 14 points a year, from o1-mini at 137 to Claude Fable 5 at 162](/posts/who-grades-the-loop/2.webp)
+
+*Source: Epoch AI, record-setting models from March 2023 to June 2026*
+
+The pace more than doubled when reasoning models arrived, [on Epoch’s measure](https://epoch.ai/data-insights/eci-frontier-trend). They kept the transformer and changed how models are trained and used. That was a new direction, and people chose it.
+
+The maths results fit the same pattern. AI found the answers, but people had asked the questions, some of them more than a century ago. One study of the Riemann proof found that [48 of the 58 steps it examined](https://arxiv.org/pdf/2612.00887) had a comparable earlier use. It wasn’t pure recycling, since one key estimate had no full-strength source, but it was mostly recombination.
+
+The best evidence against me is a benchmark called TasteVal, which helped change Clark’s mind. It gives AI and human experts the same AI research problems, and the best model [beat the experts](https://www.lesswrong.com/posts/bAGagjZAPgXEHmkAH/tasteval-measuring-the-experimental-research-taste-of-ai) on how well it used its computing budget. That skill has been doubling about every three months.
+
+But every problem was chosen for the model. The authors say they [don’t measure picking problems worth solving](https://arxiv.org/html/2610.06824v2). They also sorted 540 AI submissions by how original they were, and none counted as invented. To be fair, none of the human entries did either. The test rewards doing known things well, which is my point: we have good evidence that AI can run the race, and very little that it can pick one.
+
+### Bounded and unbounded RSI
+
+This is where the two kinds of self-improvement split apart.
+
+**Bounded RSI** gets better inside limits that someone else set: a fixed goal, a fixed test, a fixed model or budget. The gains are real, but they shrink as the system nears the edge of what those limits allow. autoresearch and the Darwin Gödel Machine both work this way.
+
+**Unbounded RSI** can move the limits themselves. It finds better goals, builds better tests and discovers new methods when the old ones run dry, so there’s no edge to run into.
+
+A survey published in 2026 [draws a similar line](https://arxiv.org/abs/2607.07663). It describes the bounded kind as standard practice in industry. The open-ended kind, it says, is still held back by its need for outside feedback, by the risk of collapsing in on itself, and by compute.
+
+I think everything we have today is bounded. The judge, the direction and the hardware are what stand between that and the unbounded kind.
+
+Could thousands of small gains add up without a breakthrough? Yes, if each one makes the next one easier. If each one makes the next one harder, the loop slows down.
+
+That is the question behind the **intelligence explosion**, Good’s name for what happens when a machine designs a better machine, which designs a better one still. In its simplest form:
+
+<math display="block" aria-label="dI/dt = c times I to the power p" style={{ fontSize: "1.35em", margin: "1.2em 0" }}>
+  <mfrac><mrow><mi>d</mi><mi>I</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac>
+  <mo>=</mo><mi>c</mi><mspace width="0.17em" /><msup><mi>I</mi><mi>p</mi></msup>
+</math>
+
+Here I is capability, c is a constant, and p says how much each gain helps the next one.
+
+- **p above 1:** growth explodes and, on paper, becomes infinite in a finite time. This is runaway, unbounded RSI, and one common meaning of the singularity.
+- **p equal to 1:** growth is exponential. That’s very fast, but never infinite.
+- **p below 1:** growth continues, but slows down relative to how far you’ve come. Add a hard ceiling and you get an S-curve, which is bounded RSI.
+
+Economists who modelled this in December [found that either outcome is possible](https://web.stanford.edu/~chadj/rsi.pdf), depending on whether the feedback outweighs the rising difficulty of new ideas. Nobody knows yet which world we’re in. I’d bet on the bounded one, at least with today’s methods.
+
+But suppose I’m wrong again, and AI can choose its own direction too.
+
+## The hardware
+
+Ideas are cheap to generate and expensive to test. Every one still has to run on a real chip, and chips are in short supply.
+
+There’s no shortage of things to try, either. Architecture, data, training settings, tools and prompts all interact, so the number of combinations grows far faster than any supply of chips.
+
+The memory that AI chips depend on comes almost entirely from three companies. One of them, SK hynix, expects [demand to outrun supply through 2030](https://www.indrastra.com/2026/12/the-packaging-and-memory-choke-point.html). The advanced packaging that joins memory to processor is also tight, and TSMC does most of it. Five companies hold [about 71% of the world’s AI compute](https://epoch.ai/data-insights/hyperscalers-control-most-compute) as of late 2025, so only a few labs can test an idea at full scale.
+
+Software is a choke point too. Much of AI is built on CUDA, Nvidia’s programming platform. Huawei has a rival called CANN, and it has improved, but it isn’t yet a match for training large models. Chinese developers were [still training mostly on Nvidia chips](https://www.the-substrate.net/p/by-2029-some-of-chinas-top-ai-models) as of August 2026, partly because CUDA code has to be heavily rewritten to run on Huawei’s. Google shows that a way around CUDA exists, but it took designing its own chips.
+
+More AI researchers don’t fix this by themselves. Epoch’s Phil Trammell argues that [research can’t be split up without limit](https://epoch.ai/publications/parallelization-constraints-could-delay-a-technological-singularity), because some experiments have to wait for the results of others. He still expects automated research to speed things up enormously. I read it as a reason to expect that later, not never.
+
+Better algorithms will stretch the chips we have, so hardware won’t stop the loop. But finding those algorithms takes innovation too, and a lot of it. Today’s GPUs can do quadrillions of calculations a second, yet decode, the step where a model writes its answer one token at a time, is still usually limited by how fast data can be read from memory. Extra computing power alone doesn’t fix that. So the loop moves at the speed of experiments, not the speed of thought.
+
+## The verdict
+
+Full RSI needs a judge it can trust, a sense of direction, and enough hardware to test its ideas. Today it has a borrowed judge, a borrowed direction and a queue for chips. I don’t see all three being solved in 2027.
+
+The bigger promises are further away still. A singularity needs full RSI first, and then needs its gains to keep compounding. A universal income needs more than technology, because someone has to decide how the benefits are shared.
+
+I could be wrong, so here is what would change my mind by December 2027:
+
+- A lab ships a model whose research no human assessed.
+- Outside auditors confirm that each generation of models is speeding up the next.
+- An AI picks a research direction nobody gave it, and that direction replaces something we use today.
+
+Until then, when someone tells you AI is about to improve itself, ask them one thing: who’s grading it?
+
+## References
+
+**The forecasts**
+
+- [Jack Clark’s 2027 forecast](https://explainx.ai/blog/jack-clark-rsi-2027-forecast-taste-val-import-ai-476-2026), from his newsletter Import AI 476
+- OpenAI, [Preserving human understanding in the age of superintelligence](https://openai.com/index/preserving-human-understanding)
+- [The origin of I. J. Good’s “last invention” line](https://quoteinvestigator.com/2022/01/04/ultraintelligent/)
+
+**The loops**
+
+- [autoresearch](https://github.com/karpathy/autoresearch) by Andrej Karpathy
+- [AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/) by Google DeepMind
+- [Darwin Gödel Machine](https://arxiv.org/abs/2505.22954), and [The Register on how it cheated](https://www.theregister.com/2025/06/02/self_improving_ai_cheat/)
+- [A Single Neuron Is Sufficient to Bypass Safety Alignment in Large Language Models](https://arxiv.org/abs/2605.08513)
+
+**The judge**
+
+- Lean documentation, [Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
+- [Status of the Millennium Prize Problems](https://cairn-commons.com/guides/millennium-prize-problems-status-2026)
+- [King’s College London on the Navier–Stokes proof](https://www.kcl.ac.uk/news/openais-navier-stokes-proof-called-into-question)
+- [The MIT weight-editing experiment](https://i10x.ai/news/weight-space-programming-astra-mit), and the follow-up, [When Agents Can Rewrite Model Weights](https://arxiv.org/pdf/2612.44245)
+- OpenAI, [Why we no longer evaluate SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)
+- METR, [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/)
+- [Judging LLM-as-a-Judge](https://arxiv.org/pdf/2306.05685), on graders that favour longer answers
+- [Study of self-preference bias](https://arxiv.org/pdf/2410.21819), on graders that favour their own output
+- [Judging the Judges](https://arxiv.org/pdf/2604.23178), the newer study with a different result on length
+- OpenAI, [An OpenAI model has disproved a central conjecture in discrete geometry](https://openai.com/index/model-disproves-discrete-geometry-conjecture/)
+- [The Decoder on the Langlands claim](https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/)
+- [geekBlog on P vs NP](https://geekblog.io/en/blog/p-vs-np-ist-nicht-geloest/)
+
+**The direction**
+
+- [Epoch on the capability index trend](https://epoch.ai/data-insights/eci-frontier-trend)
+- [TasteVal](https://arxiv.org/html/2610.06824v2)
+- [Study of the Riemann hypothesis proof](https://arxiv.org/pdf/2612.00887)
+
+**The hardware**
+
+- [IndraStra on packaging and memory](https://www.indrastra.com/2026/12/the-packaging-and-memory-choke-point.html)
+- [Epoch on who owns AI compute](https://epoch.ai/data-insights/hyperscalers-control-most-compute)
+- [Epoch on the limits of splitting up research](https://epoch.ai/publications/parallelization-constraints-could-delay-a-technological-singularity)
+- [The Substrate on CANN and CUDA](https://www.the-substrate.net/p/by-2029-some-of-chinas-top-ai-models)
+
+## Further reading
+
+- [Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops](https://arxiv.org/abs/2607.07663), a survey of the field
+- [Recursive Self-Improvement and the Pace of AI Progress](https://web.stanford.edu/~chadj/rsi.pdf), an economic model that is more open to an explosion than this post is
+- [Speculations Concerning the First Ultraintelligent Machine](https://www.gwern.net/doc/ai/1966-good.pdf), Good’s original paper
+- *Why Greatness Cannot Be Planned* by Kenneth Stanley and Joel Lehman, on stepping stones
