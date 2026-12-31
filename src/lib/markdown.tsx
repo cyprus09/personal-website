@@ -11,6 +11,8 @@ import * as runtime from "react/jsx-runtime";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
+import { createHighlighter } from "shiki";
+import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import { CodeBlock } from "@/components/CodeBlock";
 import { TokenDemo } from "@/components/TokenDemo";
 import type { Post } from "./posts";
@@ -45,6 +47,10 @@ function rehypePost(headings: Heading[]) {
   };
 }
 
+// Shiki's default engine needs a newer Node than Next.js does, so use the JavaScript one.
+const getHighlighter: typeof createHighlighter = (options) =>
+  createHighlighter({ ...options, engine: createJavaScriptRegexEngine() });
+
 const components = {
   a: ({ href = "", ...props }: ComponentProps<"a">) =>
     href.startsWith("/") ? <Link href={href} {...props} /> : <a href={href} {...props} />,
@@ -74,7 +80,10 @@ export async function renderPost(post: Post) {
     rehypePlugins: [
       rehypeSlug,
       rehypePost(headings),
-      [rehypePrettyCode, { theme: "github-dark-dimmed", keepBackground: false, bypassInlineCode: true, defaultLang: "plaintext" }],
+      [
+        rehypePrettyCode,
+        { theme: "github-dark-dimmed", keepBackground: false, bypassInlineCode: true, defaultLang: "plaintext", getHighlighter },
+      ],
     ],
   });
   return { content: <Content components={components} />, headings };
