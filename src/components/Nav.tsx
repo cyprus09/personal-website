@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { TIME_ZONE } from "@/lib/moon";
+import { TIME_ZONE, ageAt } from "@/lib/moon";
 import { useNow } from "@/lib/useNow";
+import { PhaseIcon } from "./PhaseIcon";
 
 function toggleTheme() {
   const root = document.documentElement;
@@ -23,6 +24,10 @@ export function Nav() {
 
   return (
     <nav className="bar" aria-label="Main">
+      <Link className="home" href="/#top" aria-label="Home">
+        <PhaseIcon age={now ? ageAt(now) : 0.5} />
+        <span>Home</span>
+      </Link>
       <Link href="/#work">Work</Link>
       <Link href="/#projects">Projects</Link>
       <Link href="/#writing">Writing</Link>
