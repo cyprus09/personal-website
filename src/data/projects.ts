@@ -39,18 +39,6 @@ export const projects: Project[] = [
     repo: "concurrent-servers",
   },
   {
-    name: "Limit Order Book",
-    sea: "Sea of Plenty",
-    lat: -8,
-    lon: 50,
-    summary: "A simplified order book in C, the structure an exchange uses to keep buy and sell orders in line.",
-    points: [
-      "Price levels live in a self-balancing tree",
-      "Orders at each price are a linked list, so any one can be removed",
-    ],
-    repo: "limit-order-book",
-  },
-  {
     name: "Blockchain",
     sea: "Sea of Crises",
     lat: 17,
@@ -64,18 +52,6 @@ export const projects: Project[] = [
     repo: "blockchain",
   },
   {
-    name: "HTTP Server",
-    sea: "Sea of Tranquility",
-    lat: 7,
-    lon: 31,
-    summary: "A very small HTTP server in C++ on plain sockets, to see what sits beneath a web framework.",
-    points: [
-      "Opens, binds and listens on a TCP socket by hand",
-      "Answers every request with one page, for now",
-    ],
-    repo: "http-server",
-  },
-  {
     name: "Student Portal",
     sea: "Sea of Serenity",
     lat: 28,
@@ -86,17 +62,5 @@ export const projects: Project[] = [
       "PostgreSQL on Supabase, deployed with Docker",
     ],
     repo: "eee-lifelong-master",
-  },
-  {
-    name: "JSON Parser",
-    sea: "Sea of Showers",
-    lat: 34,
-    lon: -16,
-    summary: "A JSON parser in Go, still unfinished. The part that splits text into tokens is there; the rest isn't yet.",
-    points: [
-      "Reads strings, numbers and comments",
-      "Tracks line numbers, for clearer errors",
-    ],
-    repo: "json-parser",
   },
 ];
