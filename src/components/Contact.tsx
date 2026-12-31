@@ -1,11 +1,11 @@
 import { site } from "@/data/site";
 import { ReplyTime } from "./ReplyTime";
+import { ResumeForm } from "./ResumeForm";
 
 const links = [
   { name: "GitHub", detail: "cyprus09", href: site.github },
   { name: "LinkedIn", detail: site.name, href: site.linkedin },
   { name: "dev.to", detail: "cyprus09", href: site.devto },
-  { name: "Resume", detail: "PDF", href: "/resume.pdf" },
 ];
 
 export const Contact = () => (
@@ -25,6 +25,7 @@ export const Contact = () => (
             </a>
           ))}
         </div>
+        <ResumeForm />
       </div>
       <div className="slot" data-k="end" data-age={0.47} />
     </div>

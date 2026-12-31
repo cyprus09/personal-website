@@ -49,6 +49,12 @@ Write normal Markdown here.
 
 The page, contents list, reading time, share image, sitemap and RSS entry are made for you.
 
+## Resume requests
+
+The resume isn't on the site. The form under "Say hello" emails you whoever asked, and you reply with it.
+
+It uses [Resend](https://resend.com). Sign up with the address that should get the requests, make an API key, and set `RESEND_API_KEY` in `.env.local` and in your host's settings. Without a key, the form offers people a normal email link instead.
+
 ## Copy a post to dev.to
 
 Put `DEVTO_API_KEY` in `.env.local` (see `.env.example`). Deploy the post first, then:
