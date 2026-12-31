@@ -49,10 +49,10 @@ h1 span{display:block;white-space:nowrap}h1 b{display:inline-block;font-weight:i
 
 .stick{position:sticky;top:calc(50vh - min(38vw,72vh,520px)/2);width:min(38vw,72vh,520px);justify-self:end;align-self:start}
 .job{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding-block:40px}
-.job .slot{display:none}.when{margin:0 0 .5em;color:var(--soft)}.job h3+p{margin:.35em 0 1.3em;color:var(--soft)}
+.job .slot{display:none}.when{margin:0 0 .5em;color:var(--soft)}.job h3+p{margin:.35em 0 0;color:var(--soft)}.award{margin:.2em 0 0;font-weight:600}
 .figt{font-size:clamp(19px,1.7vw,23px);font-weight:500;max-width:34ch;margin:0 0 1.2em;line-height:1.38}
 ul{margin:0;padding:0;list-style:none}.job li{padding:11px 0;border-top:1px solid var(--line);max-width:60ch}
-.uses{margin:14px 0 0;color:var(--soft);font-size:15px}
+.uses{margin:.5em 0 1.5em;color:var(--soft);font-size:15px}
 
 .site{border-top:1px solid var(--line)}.site:last-child{border-bottom:1px solid var(--line)}
 .site>button{width:100%;min-height:62px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0}

@@ -55,13 +55,14 @@ export default async function Home() {
                 <p className="when">{job.when}</p>
                 <h3>{job.role}</h3>
                 <p>{job.company}</p>
+                {job.award && <p className="award">{job.award}</p>}
+                <p className="uses">{job.stack}</p>
                 <p className="figt">{job.summary}</p>
                 <ul>
                   {job.points.map((point) => (
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
-                <p className="uses">{job.stack}</p>
               </article>
             ))}
           </div>

@@ -1,65 +1,65 @@
 export type Job = {
   role: string;
   company: string;
+  award?: string;
   when: string;
   /** Moon phase for this job: 0.5 is full, smaller is thinner. */
   age: number;
+  stack: string;
   summary: string;
   points: string[];
-  stack: string;
 };
 
 export const jobs: Job[] = [
   {
     role: "Software Engineer",
     company: "Sprinklr",
+    award: "Outstanding Contribution Award, Q2 2026",
     when: "Sep 2025 to now, India",
     age: 0.5,
-    summary: "I work on the frontend of Sprinklr's Community platform, which companies use to run their customer forums.",
+    stack: "React, TypeScript, Next.js, GraphQL, LLM agents, Playwright",
+    summary: "I build AI agents that help set up new clients, and look after our survey and events products.",
     points: [
-      "Reworked the contest and events module, now used on one client's forums in over 40 countries",
-      "Look after Survey, a form builder for enterprise clients, working directly with them and our product teams",
-      "Built an internal tool that uses an LLM to match requirements to widgets we already have, and drafts the ones we don't",
-      "Redesigned how community points are scored, so admins can set the rules themselves",
+      "Pitched and built a multi-agent system that sets up our SDK for a new client: it reads their site, estimates the work and ships a tested integration. Onboarding takes about 70% less time and 85% less engineering effort",
+      "Built the harness those agents run in. One writes the requirements, one builds, and one tests until the build passes, with guardrails to keep each in its lane",
+      "Own the survey platform end to end, used by 15+ enterprise clients for over 60K responses a month",
+      "Rebuilt contests and events, from the admin side to the pages people enter through, for a Fortune 100 client's forums in 40+ countries (30M+ users)",
     ],
-    stack: "React, TypeScript, GraphQL, Next.js, Jest",
   },
   {
     role: "Software Engineer Intern",
     company: "Sprinklr",
     when: "Jun to Aug 2025, India",
     age: 0.38,
+    stack: "TypeScript, Babel, TypeScript Compiler API, GitLab CI/CD, vector database",
     summary: "Built internal tools to help the team catch regressions before a release.",
     points: [
-      "A tool that reads React code and maps what depends on what, to see what a change might affect",
-      "A check in GitLab CI that compares a change with past risky ones and flags it for a closer look",
+      "A tool that parses code to map what depends on what, with over 90% precision across 10K+ files and 60K+ imports",
+      "A CI/CD step that compares each change with past merge requests and Jira tickets, to surface similar regressions. Regressions after deployment fell by 20%",
     ],
-    stack: "TypeScript, React, Babel, GitLab CI/CD, vector embeddings",
   },
   {
     role: "Full-Stack Engineer Intern",
-    company: "fileAI",
+    company: "FileAI",
     when: "Jun to Aug 2024, Singapore",
     age: 0.25,
-    summary: "Split my time between the frontend and LLM teams, on software that automates accounting paperwork.",
+    stack: "Python, AWS Lambda, Bedrock, React, TypeScript, PostgreSQL",
+    summary: "Worked on the services that turn scanned paperwork into clean data.",
     points: [
-      "Tuned AWS Lambda functions to bring down running costs, and connected the backend to LLMs through Bedrock",
-      "Wrote Python steps that tidy model output after OCR to fit what each client needed",
-      "Built a preview for export rules, to make them easier to follow",
+      "Built Python services that use LLMs to process invoices, contracts and forms after OCR, then check and reshape the results for 8 enterprise clients",
+      "Cut serverless costs by 15% by batching requests and dropping repeated Bedrock calls",
     ],
-    stack: "React, TypeScript, Python, AWS, PostgreSQL",
   },
   {
     role: "Software Engineer Intern",
     company: "Switcheo Labs",
     when: "Jan to May 2024, Singapore",
     age: 0.13,
-    summary: "Worked on the backend of a derivatives exchange running on the Carbon blockchain.",
+    stack: "Go, PostgreSQL, Redis, gRPC",
+    summary: "Worked on the backend of an exchange for perpetual futures.",
     points: [
-      "Helped speed up the trading engine, written in Go",
-      "Moved frequently read data from PostgreSQL to a Redis cache, to shorten query times",
-      "Added command-line tools for sending transactions over gRPC",
+      "Moved frequently read data from PostgreSQL to a Redis cache, cutting query times by 25%",
+      "Helped the Go trading engine handle 12% more transactions, with 150 open positions across 50+ markets at once",
     ],
-    stack: "Go, PostgreSQL, gRPC, Redis",
   },
 ];
