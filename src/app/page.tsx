@@ -28,14 +28,18 @@ export default async function Home() {
             Mayank is a Sanskrit name for the moon, so I keep one here. The one at the top shows tonight&apos;s phase.
           </p>
           <p>
-            I&apos;m a software engineer at Sprinklr in New Delhi. Before this I studied Electrical and Electronic
-            Engineering at <a href="https://www.ntu.edu.sg/">NTU Singapore</a>.
+            Before Sprinklr, I studied Electrical and Electronic Engineering at{" "}
+            <a href="https://www.ntu.edu.sg/">NTU Singapore</a>, with a specialisation in Computer Engineering.
+          </p>
+          <p>
+            Outside work, I take professional tennis coaching on the weekends. I&apos;ve also been brushing up on my
+            Spanish lately, which I first picked up through my university electives.
           </p>
         </div>
         <div className="halo">
           <div className="slot" data-k="about" data-age={0.8} />
           <Image
-            src="/images/mayank.jpg"
+            src="/images/mayank.webp"
             alt="Mayank smiling with arms crossed on a narrow street of shops and balconies"
             width={900}
             height={900}

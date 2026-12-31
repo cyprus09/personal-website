@@ -18,12 +18,12 @@ export const jobs: Job[] = [
     when: "Sep 2025 to now, India",
     age: 0.5,
     stack: "React, TypeScript, Next.js, GraphQL, LLM agents, Playwright",
-    summary: "I build AI agents that help set up new clients, and look after our survey and events products.",
+    summary: "I build AI agents that help set up new clients, and look after our community forum product, surveys and other internal tools.",
     points: [
       "Pitched and built a multi-agent system that sets up our SDK for a new client: it reads their site, estimates the work and ships a tested integration. Onboarding takes about 70% less time and 85% less engineering effort",
       "Built the harness those agents run in. One writes the requirements, one builds, and one tests until the build passes, with guardrails to keep each in its lane",
       "Own the survey platform end to end, used by 15+ enterprise clients for over 60K responses a month",
-      "Rebuilt contests and events, from the admin side to the pages people enter through, for a Fortune 100 client's forums in 40+ countries (30M+ users)",
+      "Rebuilt the contests and events module, from the admin side to the pages people enter through, for a Fortune 100 client's forums in 40+ countries (30M+ users)",
     ],
   },
   {
