@@ -125,7 +125,8 @@ h2{--full:100%}.bar{padding-left:8px;gap:2px;font-size:14px}.bar a{padding:11px 
 .post{display:grid;grid-template-columns:46px 1fr;gap:4px 20px;padding:22px 0;border-top:1px solid var(--line);text-decoration:none}
 .posts .post:last-child{border-bottom:1px solid var(--line)}.post:hover{color:inherit}
 .post svg{width:46px;grid-row:span 3;transition:scale .3s;overflow:visible}.post.on svg{scale:1.14}
-.post h3{font-size:clamp(21px,2.2vw,30px);font-stretch:80%;transition:font-stretch .5s;text-wrap:balance}.post.on h3{font-stretch:104%}
+/* Titles grow by scaling, not by widening the letters, so hovering never moves a word to the next line. */
+.post h3{font-size:clamp(21px,2.2vw,30px);font-stretch:80%;max-width:calc(100%/1.08);transform-origin:left center;transition:scale .3s;text-wrap:balance}.post.on h3{scale:1.08}
 .post p{margin:4px 0 0}.post small{font-size:15px;color:var(--soft)}
 .more{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--ink);color:var(--sky);font-weight:700;text-decoration:none;margin-top:28px}.more:hover{color:var(--sky);translate:0 -2px}
 .note{font-size:15px;color:var(--soft);margin:14px 0 0}
@@ -161,5 +162,6 @@ blockquote{margin:1.6em 0;font:700 clamp(21px,2.3vw,28px)/1.25 var(--font-displa
 .map .stick{display:block}.books h3+p{margin:.6em 0 0}.links{margin-top:34px}
 .lost{min-height:100vh;align-content:center;padding-block:120px 60px}.lost h1{font-size:clamp(40px,8vw,100px);margin:0 0 .3em}
 .body .code pre code{display:block;font-size:1em}.body .fig img{height:auto}
+.body>p,.body>ul li,.body>ol li{text-align:justify;hyphens:auto}
 .body .fig.dark{background:#0c1b25}.plain a+a{margin-left:18px}
 .lost .slot{width:min(56vw,40vh);margin-bottom:34px}
