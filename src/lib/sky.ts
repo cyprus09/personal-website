@@ -165,6 +165,8 @@ export function startSky(canvas: HTMLCanvasElement) {
   let last = 0;
   let current: Look | null = null;
   let shown: State | null = null;
+  /** Where the moon is along the page: slot index, plus how far it has gone towards the next one. */
+  let way: number | null = null;
   let flight: (State & { start: number }) | null = null;
   let spin = 0.6;
   let speed = 0;
@@ -244,17 +246,25 @@ export function startSky(canvas: HTMLCanvasElement) {
       const toEnd = root.scrollHeight - innerHeight - scrollY;
       const focus = (innerHeight / 2) * (1 + 0.8 * smooth(innerHeight * 0.6, 0, toEnd));
       const i = Math.max(0, places.findLastIndex((p) => p.y - focus <= 2));
-      const a = places[i];
-      const b = places[Math.min(i + 1, places.length - 1)];
-      let q = 0;
-      if (a !== b && a.y - focus <= 2) {
-        const gap = b.y - a.y;
-        const gone = focus - a.y;
-        q =
-          gap > innerHeight * 2.2
-            ? smooth(gap - innerHeight * 0.95, gap - innerHeight * 0.35, gone)
-            : smooth(0.38, 0.62, gone / gap);
+      const next = places[i + 1];
+      let goal = i;
+      let swap = false;
+      if (next && places[i].y - focus <= 2) {
+        const gap = next.y - places[i].y;
+        const gone = (focus - places[i].y) / gap;
+        // Far apart, it sets with one slot and rises with the next, changing over while out of sight.
+        swap = gap > innerHeight * 2.2;
+        goal += swap ? Math.round(gone) : smooth(0.18, 0.82, gone);
       }
+      if (way === null || still || swap) way = goal;
+      way = mix(clamp(way, goal - 1, goal + 1), goal, 1 - Math.exp(-dt * 9));
+      if (Math.abs(goal - way) < 0.0005) way = goal;
+      far += Math.abs(goal - way);
+
+      const leg = clamp(Math.floor(way), 0, places.length - 1);
+      const a = places[leg];
+      const b = places[Math.min(leg + 1, places.length - 1)];
+      const q = a === b ? 0 : way - leg;
 
       const from = lookOf(a.el);
       const to = lookOf(b.el);
@@ -270,7 +280,7 @@ export function startSky(canvas: HTMLCanvasElement) {
       current ??= { ...want };
       // Dragging past new moon should carry on round, not rewind the whole month.
       const turn = want.age - current.age;
-      if (a.el.dataset.k === "hero" && q === 0 && Math.abs(turn) > 0.5) current.age += Math.sign(turn);
+      if (a.el.dataset.k === "hero" && q < 0.01 && Math.abs(turn) > 0.5) current.age += Math.sign(turn);
       const ease = still ? 1 : 1 - Math.exp(-dt * 6);
       for (const key of LOOK_KEYS) {
         far += Math.abs(want[key] - current[key]);
@@ -287,7 +297,7 @@ export function startSky(canvas: HTMLCanvasElement) {
         r: mix(a.r, b.r, q),
         a: crossing ? 1 - 0.9 * Math.sin(Math.PI * q) : 1,
       };
-      if (!dip) at = (q < 0.05 ? a.el.dataset.k : q > 0.95 ? b.el.dataset.k : null) ?? null;
+      if (!dip) at = (q < 0.12 ? a.el.dataset.k : q > 0.88 ? b.el.dataset.k : null) ?? null;
 
       if (flight) {
         const t = smooth(0, 1, (ms - flight.start) / 1000);
@@ -317,6 +327,7 @@ export function startSky(canvas: HTMLCanvasElement) {
   wakeEngine = wake;
   flyEngine = () => {
     if (shown?.a) flight = { ...shown, start: performance.now() };
+    way = null;
     wake();
   };
 
